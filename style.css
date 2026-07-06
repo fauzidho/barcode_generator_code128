@@ -1,0 +1,984 @@
+/* CSS Variables & Theme Setup */
+:root {
+  --bg-primary: #0b0f19;
+  --bg-secondary: #111827;
+  --bg-tertiary: #1f2937;
+  --border-color: #374151;
+  --text-primary: #f3f4f6;
+  --text-secondary: #9ca3af;
+  --accent-color: #6366f1;
+  --accent-hover: #4f46e5;
+  --accent-light: rgba(99, 102, 241, 0.1);
+  --success-color: #10b981;
+  --danger-color: #ef4444;
+  --sidebar-width: 360px;
+  
+  /* Label Layout Variables - Controlled via JS */
+  --label-width-mm: 50;
+  --label-height-mm: 20;
+  --label-padding-mm: 2;
+  --preview-zoom: 4.5; /* Large zoom on screen for editing comfort */
+  --gap-width-mm: 2;
+  --page-width-print: calc(var(--label-width-mm) * 1mm);
+  --page-height-print: calc(var(--label-height-mm) * 1mm);
+  
+  /* Label Typo Sizes - Controlled via JS */
+  --font-size-header: 12px;
+  --font-size-value: 14px;
+  --font-size-price: 22px;
+}
+
+/* Reset and Global Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* App Layout */
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Sidebar Styling */
+.sidebar {
+  width: var(--sidebar-width);
+  background-color: var(--bg-secondary);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  height: 100%;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.brand-icon {
+  width: 28px;
+  height: 28px;
+  color: var(--accent-color);
+}
+
+.brand-text h1 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.brand-text span {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  display: block;
+}
+
+/* Mode Switcher */
+.mode-selector {
+  display: flex;
+  padding: 16px;
+  gap: 8px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.mode-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mode-btn:hover {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.mode-btn.active {
+  background-color: var(--accent-light);
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+}
+
+.btn-icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Scroll Content */
+.scroll-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.input-section {
+  display: none;
+}
+
+.input-section.active {
+  display: block;
+}
+
+/* Form Styles */
+.form-group {
+  margin-bottom: 18px;
+}
+
+.label-with-action {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.field-desc {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+input[type="text"],
+input[type="number"],
+textarea,
+select {
+  width: 100%;
+  padding: 10px 12px;
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+/* Range Inputs */
+.range-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.range-header span {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent-color);
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--border-color);
+  outline: none;
+  margin-top: 8px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent-color);
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* Toggles */
+.toggle-group {
+  margin: 18px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toggle-switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  cursor: pointer;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.toggle-switch input {
+  display: none;
+}
+
+.slider {
+  width: 36px;
+  height: 20px;
+  background-color: var(--border-color);
+  border-radius: 20px;
+  position: relative;
+  transition: background-color 0.2s;
+  flex-shrink: 0;
+}
+
+.slider::before {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: #fff;
+  top: 3px;
+  left: 3px;
+  transition: transform 0.2s;
+}
+
+.toggle-switch input:checked + .slider {
+  background-color: var(--accent-color);
+}
+
+.toggle-switch input:checked + .slider::before {
+  transform: translateX(16px);
+}
+
+/* Drag Drop File Zone */
+.file-upload-zone {
+  border: 2px dashed var(--border-color);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  background-color: rgba(31, 41, 55, 0.3);
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.file-upload-zone:hover,
+.file-upload-zone.dragover {
+  border-color: var(--accent-color);
+  background-color: var(--accent-light);
+}
+
+.upload-icon {
+  width: 28px;
+  height: 28px;
+  color: var(--text-secondary);
+}
+
+.upload-text {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.file-label {
+  display: inline;
+  color: var(--accent-color);
+  text-transform: none;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 0;
+  letter-spacing: normal;
+}
+
+.file-label:hover {
+  text-decoration: underline;
+}
+
+/* Settings Sections */
+.settings-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 24px 0 14px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 8px;
+}
+
+.section-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--accent-color);
+}
+
+.text-btn {
+  background: none;
+  border: none;
+  color: var(--accent-color);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.text-btn:hover {
+  text-decoration: underline;
+}
+
+/* Sidebar Footer */
+.sidebar-footer {
+  padding: 16px;
+  border-top: 1px solid var(--border-color);
+  background-color: rgba(17, 24, 39, 0.6);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+/* Workspace / Preview Layout */
+.workspace {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--bg-primary);
+}
+
+.workspace-header {
+  height: 68px;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--bg-secondary);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 24px;
+}
+
+.view-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--success-color);
+  box-shadow: 0 0 8px var(--success-color);
+}
+
+#view-mode-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.toolbar-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* Buttons */
+.btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background-color: var(--accent-color);
+  border: 1px solid var(--accent-color);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn-secondary {
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+  background-color: var(--border-color);
+}
+
+/* Canvas Viewport */
+.canvas-viewport {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  position: relative;
+}
+
+/* Preview Containers */
+.preview-container {
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+
+.preview-container.active {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Single Preview Layout */
+.label-container-wrapper {
+  position: relative;
+  padding: 20px;
+}
+
+/* HUD Overlay Dimensions indicator */
+.hud-dimension {
+  position: absolute;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.hud-width {
+  left: 20px;
+  bottom: 0;
+  right: 20px;
+  height: 16px;
+  border-left: 1px dashed var(--border-color);
+  border-right: 1px dashed var(--border-color);
+}
+
+.hud-width::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--border-color);
+}
+
+.hud-width span {
+  background-color: var(--bg-primary);
+  padding: 0 6px;
+  z-index: 1;
+}
+
+.hud-height {
+  top: 20px;
+  right: 0;
+  bottom: 20px;
+  width: 16px;
+  flex-direction: column;
+  border-top: 1px dashed var(--border-color);
+  border-bottom: 1px dashed var(--border-color);
+}
+
+.hud-height::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: var(--border-color);
+}
+
+.hud-height span {
+  background-color: var(--bg-primary);
+  padding: 4px 0;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  z-index: 1;
+}
+
+/* Physical Sticker Card styling (Preview) */
+.sticker-label-card {
+  --zoom-factor: var(--preview-zoom);
+  background-color: #ffffff;
+  color: #000000;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 10px 10px -5px rgba(0, 0, 0, 0.4);
+  border-radius: calc(0.8mm * var(--zoom-factor));
+  overflow: hidden;
+  transition: transform 0.1s ease;
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  
+  /* Apply values dynamically based on CSS vars */
+  width: calc(var(--label-width-mm) * 1mm * var(--zoom-factor));
+  height: calc(var(--label-height-mm) * 1mm * var(--zoom-factor));
+}
+
+/* Simulated label border margin */
+.sticker-label-card::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--label-padding-mm) * 1mm * var(--zoom-factor));
+  left: calc(var(--label-padding-mm) * 1mm * var(--zoom-factor));
+  right: calc(var(--label-padding-mm) * 1mm * var(--zoom-factor));
+  bottom: calc(var(--label-padding-mm) * 1mm * var(--zoom-factor));
+  border: 1px dotted rgba(0, 0, 0, 0.15);
+  pointer-events: none;
+  border-radius: calc(0.4mm * var(--zoom-factor));
+}
+
+/* Label Internal Content Placement */
+.label-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: calc(var(--label-padding-mm) * 1mm * var(--zoom-factor));
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.label-header {
+  font-size: calc(var(--font-size-header) * var(--zoom-factor));
+  line-height: 1.15;
+  font-weight: 500;
+  text-align: center;
+  width: 100%;
+  word-wrap: break-word;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: -0.01em;
+  margin-bottom: calc(0.3mm * var(--zoom-factor));
+  flex-shrink: 0;
+}
+
+.label-barcode-wrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.label-barcode-wrapper svg {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.label-value {
+  font-family: 'Roboto Mono', monospace;
+  font-size: calc(var(--font-size-value) * var(--zoom-factor));
+  font-weight: 500;
+  text-align: center;
+  width: 100%;
+  line-height: 1.1;
+  margin-top: calc(0.4mm * var(--zoom-factor));
+  margin-bottom: calc(0.4mm * var(--zoom-factor));
+  flex-shrink: 0;
+}
+
+.label-price {
+  font-weight: 700;
+  font-size: calc(var(--font-size-price) * var(--zoom-factor));
+  line-height: 1.1;
+  text-align: center;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+/* Bulk Mode Workspace styles */
+#bulk-preview-container {
+  display: none;
+  flex-direction: column;
+  height: 100%;
+}
+
+#bulk-preview-container.active {
+  display: flex;
+}
+
+.bulk-actions-bar {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bulk-actions-bar h3 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.bulk-actions-bar p {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.bulk-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--label-width-mm) * 1mm * 2.2), 1fr));
+  gap: 30px;
+  overflow-y: auto;
+  padding-bottom: 40px;
+  justify-content: center;
+}
+
+.bulk-grid.columns-1 {
+  grid-template-columns: calc(var(--label-width-mm) * 1mm * 2.2);
+}
+
+.bulk-grid.columns-2 {
+  grid-template-columns: repeat(2, calc(var(--label-width-mm) * 1mm * 2.2));
+  gap: 20px calc(var(--gap-width-mm) * 1mm * 2.2);
+}
+
+/* Bulk Card wrapper to scale it smaller on screen than single preview */
+.bulk-card-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 16px;
+  transition: border-color 0.2s;
+}
+
+.bulk-card-wrapper:hover {
+  border-color: var(--accent-color);
+}
+
+/* Scaled bulk sticker label */
+.bulk-card-wrapper .sticker-label-card {
+  --zoom-factor: 2.2; /* Smaller preview on grid */
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+}
+
+.bulk-card-info {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--border-color);
+  padding-top: 8px;
+  margin-top: 4px;
+}
+
+.bulk-card-index {
+  font-weight: bold;
+  color: var(--accent-color);
+}
+
+/* Interactive Bulk List styling */
+.bulk-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 400px;
+  overflow-y: auto;
+  padding-right: 4px;
+  margin-top: 10px;
+}
+
+.bulk-item-card {
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 0.2s;
+}
+
+.bulk-item-card:hover {
+  border-color: #4b5563;
+}
+
+.bulk-item-card-row-1 {
+  display: flex;
+  width: 100%;
+}
+
+.bulk-item-card-row-1 input {
+  padding: 6px 10px !important;
+  font-size: 0.85rem !important;
+}
+
+.bulk-item-card-row-2 {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.bulk-item-card-row-2 input {
+  padding: 6px 8px !important;
+  font-size: 0.8rem !important;
+  flex: 1;
+}
+
+.bulk-item-card-row-2 .input-qty {
+  width: 60px !important;
+  flex: 0 0 60px !important;
+  text-align: center;
+}
+
+.bulk-item-delete-btn {
+  background: none;
+  border: none;
+  color: var(--danger-color);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+  flex-shrink: 0;
+}
+
+.bulk-item-delete-btn:hover {
+  background-color: rgba(239, 68, 68, 0.1);
+}
+
+.bulk-item-delete-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.advanced-import-details summary {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.advanced-import-details summary:hover {
+  color: var(--text-primary);
+}
+
+/* Informasi Kertas & Printer Box Style */
+.paper-info-container {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--accent-color);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-top: -6px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.paper-info-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.paper-info-title svg {
+  width: 14px;
+  height: 14px;
+  color: var(--accent-color);
+  flex-shrink: 0;
+}
+
+.paper-info-content {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.paper-info-content strong {
+  color: var(--text-primary);
+}
+
+.paper-info-content p {
+  margin-bottom: 4px;
+}
+
+.paper-info-content p:last-child {
+  margin-bottom: 0;
+}
+
+/* Print Only Section Layout - Hidden from normal web layout */
+.print-only {
+  display: none;
+}
+
+/* ---------------------------------------------------- */
+/* PRINT SHEET RULES                                    */
+/* ---------------------------------------------------- */
+@media print {
+  /* Hide all interactive browser items */
+  .app-container,
+  .sidebar,
+  .workspace,
+  .workspace-header,
+  .canvas-viewport,
+  .hud-dimension {
+    display: none !important;
+  }
+  
+  /* Reset document defaults for printing */
+  html, body {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    height: auto !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  
+  /* Setup page width & height based on labels */
+  @page {
+    size: var(--page-width-print) var(--page-height-print);
+    margin: 0;
+  }
+  
+  .print-only {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  
+  /* Print stickers precisely using standard card layout with zoom 1 */
+  .print-only .sticker-label-card {
+    --zoom-factor: 1 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    page-break-after: always !important; /* Forces new page per label */
+    overflow: hidden !important;
+  }
+
+  .print-only .sticker-label-card::after {
+    display: none !important; /* hide border preview on print */
+  }
+
+  /* Print row wrapper for multi-column printing */
+  .print-row {
+    display: flex !important;
+    flex-direction: row !important;
+    width: var(--page-width-print) !important;
+    height: var(--page-height-print) !important;
+    page-break-after: always !important; /* forces page break per row */
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .print-row .sticker-label-card {
+    page-break-after: avoid !important; /* don't break page between items in the same row */
+  }
+
+  /* Margin gap between side-by-side labels in a row */
+  .print-row .sticker-label-card:first-child {
+    margin-right: calc(var(--gap-width-mm) * 1mm) !important;
+  }
+
+  /* Ensure SVG lines render extremely crisp when printing */
+  .label-barcode-wrapper svg {
+    shape-rendering: crispEdges !important;
+  }
+}

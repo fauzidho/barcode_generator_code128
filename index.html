@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pembuat Label & Barcode Code 128</title>
+  <!-- Google Fonts: Inter for UI, Roboto Mono for numbers and codes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- App Shell -->
+  <div class="app-container">
+    
+    <!-- Sidebar Controls -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-text">
+          <h1>Barcoder</h1>
+          <span>Pembuat Barcode Code 128</span>
+        </div>
+      </div>
+
+      <div class="scroll-content">
+        <!-- Bulk Mode Inputs -->
+        <section id="bulk-inputs" class="input-section active">
+          <div class="label-with-action">
+            <label>Daftar Label Produk</label>
+            <button class="text-btn" onclick="clearBulkItems()">Hapus Semua</button>
+          </div>
+          <p class="field-desc">Kelola produk dan jumlah cetak (Qty) di bawah ini. Label akan otomatis digandakan sesuai jumlah cetak.</p>
+          
+          <div id="bulk-items-list-container" class="bulk-items-list">
+            <!-- Dynamic rows will be inserted here -->
+          </div>
+          
+          <button class="btn btn-secondary" onclick="addBulkItemRow()" style="width: 100%; margin-top: 10px; justify-content: center;">
+            Tambah Label Produk
+          </button>
+          
+          <div class="file-upload-zone" id="drop-zone" style="margin-top: 15px; padding: 12px;">
+            <span class="upload-text" style="font-size: 0.75rem;">Seret & lepas file CSV atau <label class="file-label">cari file<input type="file" id="file-input" accept=".csv,.txt" style="display:none;"></label></span>
+          </div>
+
+          <details class="advanced-import-details" style="margin-top: 15px;">
+            <summary>Lanjutan: Impor CSV / Teks Mentah</summary>
+            <div class="form-group" style="margin-top: 8px;">
+              <textarea id="input-bulk-csv" placeholder="Nama Produk, Barcode, Harga, Qty" rows="3" style="font-size: 0.75rem;"></textarea>
+              <button class="btn btn-secondary" onclick="importRawCsv()" style="width: 100%; margin-top: 6px; font-size: 0.75rem; padding: 5px 10px; justify-content: center;">Impor Data CSV</button>
+            </div>
+          </details>
+        </section>
+
+        <!-- Label Styling Settings -->
+        <section class="settings-section">
+          <h3>Tata Letak & Ukuran Label</h3>
+          
+          <div class="form-group">
+            <label for="select-preset">Preset Ukuran Label</label>
+            <select id="select-preset" onchange="applyPreset(this.value)">
+              <option value="preset-33-15">33mm x 15mm (Codeshop 2-Up / 2 Baris)</option>
+              <option value="preset-30-20">30mm x 20mm (3cm x 2cm - Kecil)</option>
+              <option value="preset-50-20" selected>50mm x 20mm (Standar Kecil)</option>
+              <option value="preset-40-30">40mm x 30mm (Kotak Rapat)</option>
+              <option value="preset-58-30">58mm x 30mm (Standar Sedang)</option>
+              <option value="preset-80-50">80mm x 50mm (Label Besar)</option>
+              <option value="custom">Ukuran Kustom...</option>
+            </select>
+          </div>
+
+          <!-- Informasi Kertas & Printer -->
+          <div class="paper-info-container" id="paper-info-container">
+            <!-- Dynamically populated via javascript -->
+          </div>
+
+          <div class="form-row dimension-inputs" id="custom-dims-row" style="display: none;">
+            <div class="form-group">
+              <label for="input-width">Lebar (mm)</label>
+              <input type="number" id="input-width" value="50" min="10" max="200" oninput="updateDimensions()">
+            </div>
+            <div class="form-group">
+              <label for="input-height">Tinggi (mm)</label>
+              <input type="number" id="input-height" value="20" min="10" max="200" oninput="updateDimensions()">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="range-header">
+              <label for="input-padding">Margin Luar (mm)</label>
+              <span id="padding-val">2 mm</span>
+            </div>
+            <input type="range" id="input-padding" min="0" max="10" step="0.5" value="2" oninput="updatePadding(this.value)">
+          </div>
+
+          <div class="form-row" style="margin-bottom: 18px;">
+            <div class="form-group">
+              <label for="select-columns">Kolom Tata Letak Cetak</label>
+              <select id="select-columns" onchange="updatePrintColumns(this.value)">
+                <option value="1" selected>1 Kolom (Tunggal)</option>
+                <option value="2">2 Kolom (Berdampingan)</option>
+              </select>
+            </div>
+            <div class="form-group" id="col-gap-group" style="display: none;">
+              <label for="input-gap">Jarak Antar Kolom (mm)</label>
+              <input type="number" id="input-gap" value="2" min="0" max="10" step="0.5" oninput="updateGap()">
+            </div>
+          </div>
+
+          <h3>Konfigurasi Barcode</h3>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="input-barcode-height">Tinggi Barcode (px)</label>
+              <input type="number" id="input-barcode-height" value="45" min="20" max="200" oninput="updateBarcodeStyle()">
+            </div>
+            <div class="form-group">
+              <label for="input-barcode-scale">Lebar Garis (Skala)</label>
+              <input type="number" id="input-barcode-scale" value="2" min="1" max="5" step="0.5" oninput="updateBarcodeStyle()">
+            </div>
+          </div>
+
+          <div class="toggle-group">
+            <label class="toggle-switch">
+              <input type="checkbox" id="toggle-header" checked onchange="toggleElement('header', this.checked)">
+              <span class="slider"></span>
+              Tampilkan Nama Produk / Header
+            </label>
+            <label class="toggle-switch">
+              <input type="checkbox" id="toggle-value" checked onchange="toggleElement('value', this.checked)">
+              <span class="slider"></span>
+              Tampilkan Teks Kode Barcode
+            </label>
+            <label class="toggle-switch">
+              <input type="checkbox" id="toggle-price" checked onchange="toggleElement('price', this.checked)">
+              <span class="slider"></span>
+              Tampilkan Tag Harga
+            </label>
+          </div>
+
+          <h3>Ukuran Font (px)</h3>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="font-size-header">Header</label>
+              <input type="number" id="font-size-header" value="12" min="6" max="30" oninput="updateFontSizes()">
+            </div>
+            <div class="form-group">
+              <label for="font-size-value">Teks Kode</label>
+              <input type="number" id="font-size-value" value="14" min="6" max="30" oninput="updateFontSizes()">
+            </div>
+            <div class="form-group">
+              <label for="font-size-price">Harga</label>
+              <input type="number" id="font-size-price" value="22" min="8" max="40" oninput="updateFontSizes()">
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Quick Tips Footer -->
+      <footer class="sidebar-footer">
+        <p>💡 <strong>Tips:</strong> Tekan <code>Ctrl + P</code> untuk langsung membuka tata letak pencetakan thermal standar.</p>
+      </footer>
+    </aside>
+
+    <!-- Main Workspace (Preview Area) -->
+    <main class="workspace">
+      
+      <!-- Top Action Toolbar -->
+      <header class="workspace-header">
+        <div class="view-status">
+          <span class="status-indicator"></span>
+          <span id="view-mode-title">Pratinjau Label Langsung (Mode Massal)</span>
+        </div>
+        <div class="toolbar-actions">
+          <button class="btn btn-secondary" onclick="exportSVG()" title="Ekspor Vektor SVG">
+            SVG (ZIP)
+          </button>
+          <button class="btn btn-secondary" onclick="exportPNG()" title="Ekspor Raster PNG">
+            PNG (ZIP)
+          </button>
+          <button class="btn btn-primary" onclick="window.print()" title="Cetak Label">
+            Cetak Label
+          </button>
+        </div>
+      </header>
+
+      <!-- Sticker Canvas Area -->
+      <div class="canvas-viewport" id="canvas-viewport">
+
+        <!-- Live Bulk Preview List -->
+        <div id="bulk-preview-container" class="preview-container active">
+
+          <div class="bulk-actions-bar">
+            <h3>Berhasil Membuat <span id="bulk-count">0</span> Label</h3>
+            <p>Pastikan pengaturan printer thermal Anda sesuai dengan dimensi ukuran yang dipilih sebelum mencetak.</p>
+          </div>
+          <div class="bulk-grid" id="bulk-label-grid">
+            <!-- Labels generated in javascript will be appended here dynamically -->
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Print Area (Hidden in browser UI, displayed ONLY during browser printing) -->
+  <div id="print-zone" class="print-only">
+    <!-- Generated labels for printing will be placed here by javascript during print prep -->
+  </div>
+
+  <!-- CDN for JsBarcode: handles Code 128 encoding and path drawing -->
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+  <!-- JSZip library for bundling bulk label downloads as ZIP archives -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <!-- Application JS Code -->
+  <script src="app.js"></script>
+</body>
+</html>
